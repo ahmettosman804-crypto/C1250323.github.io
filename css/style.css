@@ -1,0 +1,881 @@
+/* ==========================================
+   1. DESIGN TOKENS (CSS VARIABLES)
+   ========================================== */
+:root {
+  /* Color Palette */
+  --color-navy: #0B2545;
+  --color-navy-deep: #081b33;
+  --color-gold: #B08D57;
+  --color-cream: #F7F5F0;
+  --color-ink: #22282F;
+  --color-red: #7A1F2B;
+  --color-white: #FFFFFF;
+  --color-line: #D8CFB8;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", "Courier New", monospace;
+
+  /* Spacing & Sizing */
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --radius: 4px;
+  --shadow: 0 8px 24px rgba(11, 37, 69, .15);
+}
+
+/* ==========================================
+   2. GLOBAL RESET & BASE STYLES
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  line-height: 1.2;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: Skip Link (Shuruudaha Code Quality) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  padding: .75rem 1.25rem;
+  z-index: 200;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: var(--space-2);
+  top: var(--space-2);
+}
+
+/* ID selector: keeps anchored content clear of the sticky header when jumped to */
+#main {
+  scroll-margin-top: 96px;
+  position: relative;
+}
+
+/* Utility: visible to screen readers only, used for "opens in new tab" hints */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================
+   3. PAGE LAYOUT SKELETON (FLEXBOX - Shuruuda 2.1)
+   ========================================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* Header -> Main Content -> Footer */
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================
+   4. NAVIGATION & SITE HEADER (FLEXBOX)
+   ========================================== */
+.site-header {
+  background: var(--color-navy);
+  border-bottom: 4px solid var(--color-gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.brand-seal {
+  width: 56px;
+  height: 56px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-cream);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: .03em;
+}
+
+.brand-sub {
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  position: static;
+}
+
+.primary-nav a {
+  display: block;
+  padding: .6rem 1rem;
+  color: var(--color-cream);
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: all 0.3s ease-in-out;
+  /* Pseudo-classes transition */
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-2px);
+  /* Muuqaal firfircoon */
+}
+
+.primary-nav a[aria-current="page"] {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* ==========================================
+   5. BUTTONS & ACTIONS
+   ========================================== */
+.btn {
+  display: inline-block;
+  padding: .85rem 1.75rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  letter-spacing: .02em;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--color-cream);
+  border-color: var(--color-gold);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-cream);
+  border-color: var(--color-cream);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  background: var(--color-cream);
+  color: var(--color-navy);
+}
+
+.btn-secondary {
+  background: var(--color-navy);
+  color: var(--color-cream);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--color-navy-deep);
+}
+
+/* ==========================================
+   6. HERO SECTION
+   ========================================== */
+.hero {
+  position: relative;
+  color: var(--color-cream);
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .55;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(180deg, rgba(11, 37, 69, .55), rgba(11, 37, 69, .92));
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-block: var(--space-5);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  font-size: .8rem;
+  color: var(--color-gold);
+}
+
+.hero-content h1 {
+  color: var(--color-white);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  max-width: 16ch;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, .55);
+}
+
+.hero-content p {
+  max-width: 56ch;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+/* ==========================================
+   7. MAIN CONTENT SECTIONS
+   ========================================== */
+.section {
+  padding-block: var(--space-5);
+}
+
+.section-alt {
+  background: var(--color-white);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 60ch;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-4);
+}
+
+.section-header .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  font-size: .75rem;
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-top: .4rem;
+}
+
+/* Highlight / Info Cards */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.info-card {
+  flex: 1 1 220px;
+  background: var(--color-white);
+  border-top: 4px solid var(--color-gold);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: var(--shadow);
+}
+
+.info-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: .5rem;
+}
+
+/* News Section (Wararka) */
+.news-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.news-card {
+  flex: 1 1 300px;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.news-card .news-date {
+  background: var(--color-navy);
+  color: var(--color-gold);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  padding: .5rem 1rem;
+  letter-spacing: .05em;
+}
+
+.news-card-body {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  flex: 1;
+}
+
+.news-card h3 {
+  font-size: 1.1rem;
+}
+
+.news-tag {
+  align-self: flex-start;
+  background: var(--color-cream);
+  color: var(--color-red);
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+}
+
+/* ==========================================
+   8. GALLERY GRID (RESPONSIVE GRID - Shuruuda 2.2)
+   ========================================== */
+.gallery-grid {
+  display: grid;
+  /* Ka dhigaya 3 tiir laptop-ka laakiin si toos ah ugu jaba mobilada */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.gallery-item {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  /* Geesaha sare kaliya ayaa wareegaya si sawirku u hufnaado */
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.gallery-item figcaption {
+  padding: var(--space-2);
+  font-size: .95rem;
+  border-top: 3px solid var(--color-gold);
+}
+
+/* ==========================================
+   9. DATA TABLE (VISA SERVICES - Shuruuda 2.2)
+   ========================================== */
+.table-wrapper {
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.visa-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-white);
+  min-width: 640px;
+}
+
+.visa-table caption {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--color-navy);
+  padding-bottom: var(--space-2);
+}
+
+.visa-table thead th {
+  background: var(--color-navy);
+  color: var(--color-cream);
+  text-align: left;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.visa-table tbody td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: .95rem;
+}
+
+/* Pseudo-classes (:first-child, :nth-child, :hover) */
+.visa-table tbody td:first-child {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.visa-table tbody tr:nth-child(even) {
+  background: #efe9da;
+}
+
+.visa-table tbody tr:hover {
+  background: #e3d9bd;
+}
+
+.visa-table tfoot td {
+  padding: 1rem;
+  background: var(--color-cream);
+  font-style: italic;
+  border-top: 2px solid var(--color-gold);
+}
+
+/* ==========================================
+   10. BOOKING FORM (FLEXBOX & HTML5 - Shuruuda 2.3)
+   ========================================== */
+.form-panel {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-4);
+}
+
+.app-form fieldset {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.app-form legend {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  padding-left: .5rem;
+  padding-right: .5rem;
+  font-size: 1.15rem;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  flex: 1 1 220px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="tel"],
+.form-field input[type="date"],
+.form-field select,
+.form-field textarea {
+  padding: .7rem .9rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--color-cream);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  border-color: var(--color-gold);
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.choice-item {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.choice-item input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-navy);
+}
+
+.required-mark {
+  color: var(--color-red);
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Form Submit Button Interaction */
+.form-actions button:hover {
+  background-color: var(--color-navy-deep);
+  color: var(--color-cream);
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   11. HELP PAGE COMPONENTS (Shuruuda 2.4)
+   ========================================== */
+.help-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.help-step {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: var(--shadow);
+}
+
+.help-step-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--color-gold);
+  min-width: 2.5ch;
+}
+
+details {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+details p {
+  margin-top: .6rem;
+}
+
+/* ==========================================
+   12. ABOUT & STAFF MEMBER CARDS (Shuruuda 2.5)
+   ========================================== */
+.developer-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  background: var(--color-navy);
+  color: var(--color-cream);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+.developer-card .brand-seal {
+  width: 100px;
+  height: 100px;
+}
+
+.developer-meta dt {
+  color: var(--color-gold);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-top: .6rem;
+}
+
+.developer-meta dd {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.staff-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.staff-card {
+  flex: 1 1 260px;
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.staff-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.staff-card img {
+  width: 88px;
+  height: 88px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  margin-bottom: var(--space-2);
+  object-fit: cover;
+}
+
+.staff-role {
+  color: var(--color-red);
+  font-weight: 700;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: .5rem;
+}
+
+/* ==========================================
+   13. SITE FOOTER
+   ========================================== */
+.site-footer {
+  background: var(--color-navy-deep) url("../images/national-flag.svg") no-repeat right -60px bottom -60px;
+  background-size: 260px;
+  color: var(--color-cream);
+  margin-top: auto;
+  position: relative;
+  /* Riixaya footer-ka salka hoose ee shaashadda */
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+
+.footer-col {
+  flex: 1 1 200px;
+}
+
+.footer-col h2 {
+  color: var(--color-gold);
+  font-size: 1rem;
+  margin-bottom: .8rem;
+}
+
+.footer-col ul {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.footer-col a:hover,
+.footer-col a:focus-visible {
+  color: var(--color-gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(247, 245, 240, .15);
+  text-align: center;
+  padding-block: var(--space-2);
+  font-size: .85rem;
+}
+
+.footer-col a[href^="http"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+}
+
+.footer-col a[href^="http"]::after {
+  content: " \2197";
+  color: var(--color-gold);
+}
+
+/* Fixed-position back-to-top control, demonstrates position:fixed */
+#backToTop {
+  position: fixed;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  background: var(--color-gold);
+  color: var(--color-navy);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  z-index: 150;
+}
+
+#backToTop:hover,
+#backToTop:focus-visible {
+  background: var(--color-cream);
+}
+
+/* ==========================================
+   14. ANIMATIONS (CSS3 SHOWCASE EFFECT)
+   ========================================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero,
+.site-header {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* ==========================================
+   15. RESPONSIVE MEDIA QUERIES (SHAASHADAHA)
+   ========================================== */
+@media (max-width: 720px) {
+  .header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .primary-nav ul {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .developer-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
